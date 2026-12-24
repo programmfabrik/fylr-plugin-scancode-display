@@ -54,6 +54,9 @@ class ez5.PdfCreator.Node.Scancode extends ez5.PdfCreator.Node
 
         scancodeWidth = data.scancode_width or "100%"
         img = CUI.dom.findElement(scancode.DOM, "img")
+        if not img # the value cannot be encoded, the rest of the PDF is still printed
+            return
+
         CUI.dom.setStyle(img, width: scancodeWidth)
         return img
 
